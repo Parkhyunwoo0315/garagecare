@@ -7,264 +7,365 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>예약 관리 | GarageCare</title>
+  <meta name="description"
+        content="GarageCare 관리자 예약 관리">
 
-  <style>
-    * {
-        box-sizing: border-box;
-    }
+  <title>예약 관리 | GarageCare Admin</title>
 
-    body {
-        margin: 0;
-        padding: 40px 20px;
-        background: #f5f6f8;
-        color: #1f2937;
-        font-family: Arial, sans-serif;
-    }
+  <link rel="stylesheet"
+        th:href="@{/css/admin-layout.css(v=4)}">
 
-    .container {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    .header {
-        margin-bottom: 28px;
-    }
-
-    h1 {
-        margin: 0 0 8px;
-    }
-
-    .description {
-        margin: 0;
-        color: #6b7280;
-        font-size: 14px;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        background: white;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 950px;
-    }
-
-    th,
-    td {
-        padding: 16px 14px;
-        border-bottom: 1px solid #e5e7eb;
-        text-align: left;
-        font-size: 14px;
-        white-space: nowrap;
-    }
-
-    th {
-        background: #f9fafb;
-        color: #4b5563;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    tbody tr:hover {
-        background: #f9fafb;
-    }
-
-    .reservation-id {
-        font-weight: 700;
-    }
-
-    .member-name {
-        font-weight: 700;
-    }
-
-    .member-email {
-        color: #6b7280;
-    }
-
-    .vehicle-number {
-        font-weight: 700;
-    }
-
-    .status {
-        display: inline-block;
-        padding: 5px 9px;
-        border-radius: 6px;
-        background: #f3f4f6;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    .empty-state {
-        padding: 60px 20px;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        background: white;
-        color: #6b7280;
-        text-align: center;
-    }
-
-    .pagination {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        margin-top: 24px;
-    }
-
-    .page-button,
-    .page-number {
-        display: inline-block;
-        min-width: 36px;
-        padding: 9px 11px;
-        border: 1px solid #d1d5db;
-        border-radius: 7px;
-        background: white;
-        color: #374151;
-        text-align: center;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .page-number.active {
-        border-color: #111827;
-        background: #111827;
-        color: white;
-        font-weight: 700;
-    }
-  </style>
+  <link rel="stylesheet"
+        th:href="@{/css/admin-reservation.css(v=4)}">
 </head>
 
-<body>
+<body class="admin-body">
 
-<main class="container">
+<div class="admin-shell">
 
-  <div class="header">
-    <h1>예약 관리</h1>
+  <!-- 관리자 공통 사이드바 -->
+  <div th:replace="~{fragments/admin-sidebar :: sidebar('reservations')}"></div>
 
-    <p class="description">
-      GarageCare에 등록된 전체 예약을 조회합니다.
-    </p>
-  </div>
+  <div class="admin-workspace">
 
-  <div class="empty-state"
-       th:if="${reservations.empty}">
-    등록된 예약이 없습니다.
-  </div>
+    <!-- 관리자 상단바 -->
+    <header class="admin-topbar">
 
-  <div class="table-wrapper"
-       th:unless="${reservations.empty}">
+      <div class="admin-topbar-heading">
+        <span>ADMIN / RESERVATIONS</span>
+        <strong>예약 관리</strong>
+      </div>
 
-    <table>
-      <thead>
-      <tr>
-        <th>예약 ID</th>
-        <th>예약자</th>
-        <th>이메일</th>
-        <th>차량번호</th>
-        <th>차량</th>
-        <th>예약일</th>
-        <th>시간</th>
-        <th>상태</th>
-      </tr>
-      </thead>
+      <div class="admin-topbar-actions">
 
-      <tbody>
-      <tr th:each="reservation : ${reservations.content}">
+                <span class="admin-role">
+                    관리자
+                </span>
 
-        <td class="reservation-id">
-          <a class="reservation-link"
-             th:href="@{/admin/reservations/{id}(id=${reservation.reservationId})}"
-             th:text="${reservation.reservationId}">
-            1
+        <form th:action="@{/members/logout}"
+              method="post">
+
+          <button type="submit"
+                  class="admin-logout">
+            로그아웃
+          </button>
+
+        </form>
+
+      </div>
+
+    </header>
+
+    <!-- 관리자 예약 목록 -->
+    <main id="main-content"
+          class="admin-main admin-reservation-page">
+
+      <div class="admin-main-inner">
+
+        <!-- 페이지 제목 -->
+        <header class="admin-page-heading">
+
+                    <span class="admin-eyebrow">
+                        RESERVATION MANAGEMENT
+                    </span>
+
+          <h1>정비 예약 관리</h1>
+
+          <p>
+            고객이 신청한 정비 예약과 진행 상태를
+            확인하고 관리하세요.
+          </p>
+
+        </header>
+
+        <!-- 예약 현황 -->
+        <section class="admin-reservation-summary"
+                 aria-label="예약 목록 현황">
+
+          <article class="admin-reservation-summary-card">
+
+            <span>전체 예약</span>
+
+            <strong>
+                            <span th:text="${reservations.totalElements}">
+                                0
+                            </span>
+              <small>건</small>
+            </strong>
+
+          </article>
+
+          <article class="admin-reservation-summary-card">
+
+            <span>현재 페이지</span>
+
+            <strong>
+
+                            <span th:text="${reservations.totalPages == 0
+                                ? 0 : reservations.number + 1}">
+                                1
+                            </span>
+
+              <small>
+                /
+                <span th:text="${reservations.totalPages}">
+                                    1
+                                </span>
+              </small>
+
+            </strong>
+
+          </article>
+
+        </section>
+
+        <!-- 전체 예약 목록 -->
+        <section class="admin-reservation-panel"
+                 aria-labelledby="reservation-list-title">
+
+          <div class="admin-reservation-panel-heading">
+
+            <div>
+
+              <h2 id="reservation-list-title">
+                전체 예약 목록
+              </h2>
+
+              <p>
+                예약 날짜와 시간 기준 내림차순
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- 예약이 없는 경우 -->
+          <div class="admin-reservation-empty"
+               th:if="${reservations.empty}">
+
+            <div class="admin-reservation-empty-icon"
+                 aria-hidden="true">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                <rect x="3" y="5"
+                      width="18" height="16"
+                      rx="2"/>
+
+                <path d="M7 3v4M17 3v4M3 10h18"/>
+                <path d="M8 15h8"/>
+
+              </svg>
+
+            </div>
+
+            <h3>등록된 예약이 없습니다.</h3>
+
+            <p>
+              고객이 정비 예약을 신청하면
+              이곳에서 확인할 수 있습니다.
+            </p>
+
+          </div>
+
+          <!-- 예약 테이블 -->
+          <div class="admin-reservation-table-scroll"
+               th:unless="${reservations.empty}">
+
+            <table class="admin-reservation-table">
+
+              <thead>
+              <tr>
+                <th scope="col">예약번호</th>
+                <th scope="col">예약자</th>
+                <th scope="col">차량</th>
+                <th scope="col">예약 일시</th>
+                <th scope="col">진행 상태</th>
+                <th scope="col">관리</th>
+              </tr>
+              </thead>
+
+              <tbody>
+
+              <tr th:each="item : ${reservations.content}">
+
+                <!-- 예약번호 -->
+                <td>
+                  <strong th:text="${item.reservationId}">
+                    1
+                  </strong>
+                </td>
+
+                <!-- 고객 정보 -->
+                <td>
+
+                  <div class="admin-reservation-customer">
+
+                    <strong th:text="${item.memberName}">
+                      고객명
+                    </strong>
+
+                    <small th:text="${item.memberEmail}">
+                      example@email.com
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <!-- 차량 정보 -->
+                <td>
+
+                  <div class="admin-reservation-customer">
+
+                    <strong th:text="${item.vehicleModel}">
+                      E225
+                    </strong>
+
+                    <small th:text="${item.vehicleNumber}">
+                      57두9709
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <!-- 예약 날짜·시간 -->
+                <td>
+
+                  <div class="admin-reservation-datetime">
+
+                                        <span th:text="${#temporals.format(
+                                            item.reservationDate,
+                                            'yyyy.MM.dd'
+                                        )}">
+                                            2026.11.28
+                                        </span>
+
+                    <small th:text="${#temporals.format(
+                                            item.reservationTime,
+                                            'HH:mm'
+                                        )}">
+                      23:57
+                    </small>
+
+                  </div>
+
+                </td>
+
+                <!-- 예약 상태 -->
+                <td>
+
+                                    <span class="admin-reservation-status"
+                                          th:classappend="${'status-' + item.status.name().toLowerCase()}">
+
+                                        <span th:switch="${item.status.name()}">
+
+                                            <span th:case="'PENDING'">
+                                                예약 대기
+                                            </span>
+
+                                            <span th:case="'CONFIRMED'">
+                                                예약 확정
+                                            </span>
+
+                                            <span th:case="'COMPLETED'">
+                                                정비 완료
+                                            </span>
+
+                                            <span th:case="'CANCELED'">
+                                                예약 취소
+                                            </span>
+
+                                            <span th:case="*"
+                                                  th:text="${item.status}">
+                                                상태
+                                            </span>
+
+                                        </span>
+
+                                    </span>
+
+                </td>
+
+                <!-- 상세 페이지 -->
+                <td>
+
+                  <a class="admin-reservation-detail-link"
+                     th:href="@{/admin/reservations/{id}(id=${item.reservationId})}">
+
+                    상세 및 상태 관리
+
+                  </a>
+
+                </td>
+
+              </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <!-- 페이지네이션 -->
+          <nav class="admin-reservation-pagination"
+               aria-label="예약 목록 페이지 이동"
+               th:if="${reservations.totalPages > 1}">
+
+            <a th:if="${reservations.hasPrevious()}"
+               th:href="@{/admin/reservations(page=${reservations.number - 1})}">
+
+              이전
+
+            </a>
+
+            <span>
+
+                            <strong th:text="${reservations.number + 1}">
+                                1
+                            </strong>
+
+                            /
+
+                            <span th:text="${reservations.totalPages}">
+                                1
+                            </span>
+
+                        </span>
+
+            <a th:if="${reservations.hasNext()}"
+               th:href="@{/admin/reservations(page=${reservations.number + 1})}">
+
+              다음
+
+            </a>
+
+          </nav>
+
+        </section>
+
+        <!-- 대시보드 복귀 -->
+        <div class="admin-reservation-return">
+
+          <a th:href="@{/admin}">
+            대시보드로 돌아가기
           </a>
-        </td>
 
-        <td class="member-name"
-            th:text="${reservation.memberName}">
-          홍길동
-        </td>
+        </div>
 
-        <td class="member-email"
-            th:text="${reservation.memberEmail}">
-          member@example.com
-        </td>
+      </div>
 
-        <td class="vehicle-number"
-            th:text="${reservation.vehicleNumber}">
-          12가3456
-        </td>
-
-        <td th:text="${reservation.vehicleModel}">
-          E350
-        </td>
-
-        <td th:text="${reservation.reservationDate}">
-          2026-09-25
-        </td>
-
-        <td th:text="${reservation.reservationTime}">
-          14:00
-        </td>
-
-        <td>
-          <span class="status"
-                th:text="${reservation.status}">
-            PENDING
-          </span>
-        </td>
-
-      </tr>
-      </tbody>
-    </table>
+    </main>
 
   </div>
 
-  <div class="pagination"
-       th:if="${reservations.totalPages > 1}">
-
-    <a class="page-button"
-       th:if="${reservations.hasPrevious()}"
-       th:href="@{/admin/reservations(page=${reservations.number - 1})}">
-      이전
-    </a>
-
-    <span th:each="pageNumber :
-      ${#numbers.sequence(0, reservations.totalPages - 1)}">
-
-      <a class="page-number"
-         th:if="${pageNumber != reservations.number}"
-         th:href="@{/admin/reservations(page=${pageNumber})}"
-         th:text="${pageNumber + 1}">
-        1
-      </a>
-
-      <span class="page-number active"
-            th:if="${pageNumber == reservations.number}"
-            th:text="${pageNumber + 1}">
-        1
-      </span>
-
-    </span>
-
-    <a class="page-button"
-       th:if="${reservations.hasNext()}"
-       th:href="@{/admin/reservations(page=${reservations.number + 1})}">
-      다음
-    </a>
-
-  </div>
-
-</main>
+</div>
 
 </body>
 </html>
