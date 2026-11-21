@@ -238,6 +238,32 @@
             </p>
           </fieldset>
 
+          <div class="reservation-request-section">
+
+            <label for="requestNote">
+              차량 증상 및 요청사항
+              <span>(선택)</span>
+            </label>
+
+            <p>
+              차량의 현재 증상이나 정비사에게 전달할 내용을
+              자유롭게 작성해 주세요.
+            </p>
+
+            <textarea id="requestNote"
+                      th:field="*{requestNote}"
+                      maxlength="1000"
+                      rows="5"
+                      placeholder="예: 냉간 시동 시 엔진 소음이 발생합니다."
+                      th:errorclass="is-invalid"></textarea>
+
+            <p th:if="${#fields.hasErrors('requestNote')}"
+               th:errors="*{requestNote}"
+               class="reservation-field-error"
+               role="alert"></p>
+
+          </div>
+
           <!-- 제출 버튼 -->
           <div class="reservation-form-actions">
 

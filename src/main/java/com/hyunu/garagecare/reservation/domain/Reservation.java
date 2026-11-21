@@ -45,6 +45,9 @@ public class Reservation {
     @Column(name = "reservation_time", nullable = false)
     private LocalTime reservationTime;
 
+    @Column(name = "request_note", length = 1000)
+    private String requestNote;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private ReservationStatus status;
@@ -120,5 +123,22 @@ public class Reservation {
         }
 
         this.status = ReservationStatus.CANCELED;
+    }
+
+    public void recordRequestNote(String requestNote) {
+        if (requestNote == null || requestNote.isBlank()) {
+            this.requestNote = null;
+            return;
+        }
+
+        String normalized = requestNote.strip();
+
+        if (normalized.length() > 1000) {
+            throw new IllegalArgumentException(
+                    "요청사항은 1,000자 이내로 입력해 주세요."
+            );
+        }
+
+        this.requestNote = normalized;
     }
 }

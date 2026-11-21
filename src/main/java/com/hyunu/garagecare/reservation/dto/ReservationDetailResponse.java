@@ -14,7 +14,8 @@ public record ReservationDetailResponse(
         LocalDate reservationDate,
         LocalTime reservationTime,
         ReservationStatus status,
-        List<ReservationItemResponse> maintenanceItems
+        List<ReservationItemResponse> maintenanceItems,
+        String requestNote
 ) {
     public static ReservationDetailResponse from(Reservation reservation) {
         List<ReservationItemResponse> maintenanceItems =
@@ -30,7 +31,8 @@ public record ReservationDetailResponse(
                 reservation.getReservationDate(),
                 reservation.getReservationTime(),
                 reservation.getStatus(),
-                maintenanceItems
+                maintenanceItems,
+                reservation.getRequestNote()
         );
     }
 }

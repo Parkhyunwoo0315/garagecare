@@ -168,6 +168,39 @@
 
                 </section>
 
+                <!-- 고객 차량 증상 및 요청사항 -->
+                <section class="reservation-request-detail"
+                         aria-labelledby="request-note-title">
+
+                    <div class="reservation-request-detail-heading">
+
+                        <h2 id="request-note-title">
+                            차량 증상 및 요청사항
+                        </h2>
+
+                        <p>
+                            예약 신청 시 작성한 내용입니다.
+                        </p>
+
+                    </div>
+
+                    <div class="reservation-request-detail-body">
+
+                        <p th:if="${reservation.requestNote != null and !#strings.isEmpty(reservation.requestNote)}"
+                           th:text="${reservation.requestNote}"
+                           class="reservation-request-detail-text">
+                            차량 증상 및 요청사항
+                        </p>
+
+                        <p th:unless="${reservation.requestNote != null and !#strings.isEmpty(reservation.requestNote)}"
+                           class="reservation-request-detail-empty">
+                            작성한 요청사항이 없습니다.
+                        </p>
+
+                    </div>
+
+                </section>
+
                 <!-- 예약 취소 -->
                 <section class="reservation-detail-card"
                          th:if="${reservation.status.name() == 'PENDING'

@@ -81,6 +81,10 @@ public class ReservationService {
                         request.getReservationTime()
         );
 
+        reservation.recordRequestNote(
+                request.getRequestNote()
+        );
+
         addReservationItems(
                 reservation,
                 maintenanceItems

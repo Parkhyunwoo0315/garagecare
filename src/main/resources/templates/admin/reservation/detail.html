@@ -13,7 +13,7 @@
         th:href="@{/css/admin-layout.css(v=4)}">
 
   <link rel="stylesheet"
-        th:href="@{/css/admin-reservation.css(v=4)}">
+        th:href="@{/css/admin-reservation.css(v=5)}">
 </head>
 
 <body class="admin-body">
@@ -238,6 +238,41 @@
                             </span>
 
             </div>
+
+          </div>
+
+        </section>
+
+        <!-- 고객 증상 및 요청사항 -->
+        <section class="admin-reservation-panel"
+                 aria-labelledby="request-note-title">
+
+          <div class="admin-reservation-panel-heading">
+
+            <div>
+              <h2 id="request-note-title">
+                고객 증상 및 요청사항
+              </h2>
+
+              <p>
+                고객이 예약 신청 시 작성한 내용
+              </p>
+            </div>
+
+          </div>
+
+          <div class="admin-request-note">
+
+            <p th:if="${reservation.requestNote != null and !#strings.isEmpty(reservation.requestNote)}"
+               th:text="${reservation.requestNote}"
+               class="admin-request-note-text">
+              고객 요청사항
+            </p>
+
+            <p th:unless="${reservation.requestNote != null and !#strings.isEmpty(reservation.requestNote)}"
+               class="admin-request-note-empty">
+              고객이 작성한 요청사항이 없습니다.
+            </p>
 
           </div>
 

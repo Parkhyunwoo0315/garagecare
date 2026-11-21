@@ -2,6 +2,7 @@ package com.hyunu.garagecare.reservation.dto;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import jakarta.validation.constraints.NotNull;
@@ -29,4 +30,7 @@ public class ReservationCreateRequest {
 
     @NotEmpty(message = "정비 항목을 하나 이상 선택해 주세요.")
     private List<Long> maintenanceItemIds =  new ArrayList<>();
+
+    @Size(max = 1000, message = "요청사항은 1,000자 이내로 입력해 주세요.")
+    private String requestNote;
 }
