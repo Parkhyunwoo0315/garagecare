@@ -906,6 +906,34 @@
 }
 
 /* ========================================
+   RESERVATION DATE/TIME VALIDATION
+======================================== */
+
+/* 예약 날짜·시간 오류 메시지 */
+
+.reservation-field-error {
+    margin: 8px 0 0;
+
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+/* 예약 시간 입력 오류 */
+
+input[name="reservationTime"].is-invalid {
+    border-color: #d44848;
+    background: #fffafa;
+}
+
+input[name="reservationTime"].is-invalid:focus {
+    outline: none;
+    border-color: #d44848;
+    box-shadow: 0 0 0 3px rgba(212, 72, 72, 0.12);
+}
+
+/* ========================================
    RESPONSIVE
 ======================================== */
 

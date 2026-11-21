@@ -590,6 +590,74 @@ class ReservationControllerTest {
                 .isEqualTo(countAfterFirstReservation);
     }
 
+    @Test
+    @Transactional
+    @DisplayName("지난 시간으로 예약하면 오류 메시지를 표시하고 입력 화면으로 반환")
+    void createReservationWithPastTime() throws Exception {
+
+        // given
+        Member member = memberRepository.save(
+                Member.create(
+                        "예약 시간 검증 회원",
+                        "past-time@test.com",
+                        "password"
+                )
+        );
+
+        Vehicle vehicle = vehicleRepository.save(
+                Vehicle.create(
+                        member,
+                        "12가3456",
+                        "Mercedes-Benz",
+                        "E350",
+                        2015
+                )
+        );
+
+        MaintenanceItem item = maintenanceItemRepository.save(
+                MaintenanceItem.create(
+                        "엔진오일 교환",
+                        "엔진오일 점검 및 교환",
+                        70000L
+                )
+        );
+
+        MockHttpSession session = new MockHttpSession();
+
+        session.setAttribute(
+                SessionConst.LOGIN_MEMBER_ID,
+                member.getId()
+        );
+
+        LocalDate today = LocalDate.now();
+        LocalTime pastTime = LocalTime.now()
+                .minusMinutes(5)
+                .withSecond(0)
+                .withNano(0);
+
+        // when & then
+        mockMvc.perform(
+                        post("/reservations")
+                                .session(session)
+                                .param("vehicleId", vehicle.getId().toString())
+                                .param("reservationDate", today.toString())
+                                .param("reservationTime", pastTime.toString())
+                                .param("maintenanceItemIds", item.getId().toString())
+                )
+                .andExpect(status().isOk())
+                .andExpect(view().name("reservation/create-form"))
+                .andExpect(model().attributeHasFieldErrors(
+                        "form",
+                        "reservationTime"
+                ))
+                .andExpect(model().attributeExists(
+                        "vehicles",
+                        "maintenanceItems"
+                ))
+                .andExpect(content().string(
+                        containsString("이미 지난 날짜 또는 시간에는 예약할 수 없습니다.")
+                ));
+    }
 
     private ReservationCreateRequest createRequest(
             Long vehicleId,
