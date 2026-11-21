@@ -171,6 +171,20 @@ public class ReservationService {
         reservation.complete();
     }
 
+    @Transactional
+    public void cancelAdminReservation(Long reservationId) {
+
+        Reservation reservation = reservationRepository
+                .findById(reservationId)
+                .orElseThrow(ReservationNotFoundException::new);
+
+        if (reservation.getStatus() != ReservationStatus.PENDING) {
+            throw new AdminReservationCancellationNotAllowedException();
+        }
+
+        reservation.cancel();
+    }
+
     public List<VehicleOptionResponse> getMemberVehicles(Long memberId) {
         return vehicleRepository.findAllByMemberId(memberId)
                 .stream()
