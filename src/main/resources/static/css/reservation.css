@@ -825,13 +825,6 @@
     font-weight: 700;
 }
 
-.reservation-detail-item-price {
-    color: #64748b;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.reservation-detail-price-note,
 .reservation-detail-description {
     margin: 20px 0 0;
     color: #64748b;

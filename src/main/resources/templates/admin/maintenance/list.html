@@ -103,10 +103,6 @@
       color: #4b5563;
     }
 
-    .price {
-      white-space: nowrap;
-    }
-
     .badge {
       display: inline-block;
       padding: 5px 9px;
@@ -226,7 +222,6 @@
         <th>ID</th>
         <th>정비 항목</th>
         <th>설명</th>
-        <th>예상 가격</th>
         <th>상태</th>
         <th>관리</th>
       </tr>
@@ -249,12 +244,6 @@
           엔진오일 및 오일 필터 교환
         </td>
 
-        <td class="price"
-            th:text="${item.estimatedPrice != null
-                ? #numbers.formatInteger(item.estimatedPrice, 0, 'COMMA') + '원'
-                : '-'}">
-          80,000원
-        </td>
         <td>
 
           <span class="badge badge-active"

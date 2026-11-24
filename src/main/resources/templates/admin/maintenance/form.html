@@ -212,31 +212,6 @@
 
       </div>
 
-      <div class="field">
-
-        <label for="estimatedPrice">
-          예상 가격
-        </label>
-
-        <input id="estimatedPrice"
-               type="number"
-               min="0"
-               step="1"
-               th:field="*{estimatedPrice}"
-               placeholder="예: 80000">
-
-        <div class="help">
-          원 단위로 입력합니다.
-        </div>
-
-        <div class="field-error"
-             th:if="${#fields.hasErrors('estimatedPrice')}"
-             th:errors="*{estimatedPrice}">
-          예상 가격 오류
-        </div>
-
-      </div>
-
       <div class="buttons">
 
         <a class="cancel-link"

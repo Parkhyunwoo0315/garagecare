@@ -45,8 +45,7 @@ public class MaintenanceItemService {
 
         return new AdminMaintenanceItemRequest(
                 maintenanceItem.getName(),
-                maintenanceItem.getDescription(),
-                maintenanceItem.getEstimatedPrice()
+                maintenanceItem.getDescription()
         );
     }
 
@@ -56,8 +55,7 @@ public class MaintenanceItemService {
         MaintenanceItem maintenanceItem =
                 MaintenanceItem.create(
                         request.getName(),
-                        request.getDescription(),
-                        request.getEstimatedPrice()
+                        request.getDescription()
                 );
 
         return maintenanceItemRepository
@@ -77,8 +75,7 @@ public class MaintenanceItemService {
 
         maintenanceItem.update(
                 request.getName(),
-                request.getDescription(),
-                request.getEstimatedPrice()
+                request.getDescription()
         );
     }
 

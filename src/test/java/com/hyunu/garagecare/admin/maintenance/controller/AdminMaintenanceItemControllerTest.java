@@ -118,10 +118,6 @@ public class AdminMaintenanceItemControllerTest {
                                 "description",
                                 "브레이크 패드 상태 확인 및 교환"
                         )
-                        .param(
-                                "estimatedPrice",
-                                "180000"
-                        )
                 )
                 .andExpect(status().is3xxRedirection())
                 .andExpect(
@@ -244,7 +240,7 @@ public class AdminMaintenanceItemControllerTest {
                 .isEqualTo("냉각수 교환");
 
         assertThat(updatedItem.getEstimatedPrice())
-                .isEqualTo(70000L);
+                .isEqualTo(50000L);
     }
 
     @Test

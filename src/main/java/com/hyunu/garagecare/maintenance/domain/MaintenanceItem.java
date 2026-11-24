@@ -56,6 +56,10 @@ public class MaintenanceItem {
         this.active = true;
     }
 
+    public static MaintenanceItem create(String name, String description) {
+        return new MaintenanceItem(name, description, null);
+    }
+
     public static MaintenanceItem create(
             String name,
             String description,
@@ -70,15 +74,12 @@ public class MaintenanceItem {
 
     public void update(
             String name,
-            String description,
-            Long estimatedPrice
+            String description
     ) {
         validateName(name);
-        validateEstimatedPrice(estimatedPrice);
 
         this.name = name;
         this.description = description;
-        this.estimatedPrice = estimatedPrice;
     }
 
     public void activate() {

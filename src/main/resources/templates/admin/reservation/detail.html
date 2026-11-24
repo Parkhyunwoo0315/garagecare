@@ -231,12 +231,6 @@
                 엔진오일 교환
               </strong>
 
-              <span th:text="${item.estimatedPrice != null
-                                ? #numbers.formatInteger(item.estimatedPrice, 3, 'COMMA') + '원'
-                                : '가격 별도 문의'}">
-                                80,000원
-                            </span>
-
             </div>
 
           </div>
@@ -302,18 +296,27 @@
 
             <p>
               고객이 신청한 예약입니다.
-              예약 날짜와 정비 가능 여부를 확인한 후 확정하세요.
+              예약 날짜와 정비 가능 여부를 확인한 후 예약을 확정하거나 취소하세요.
             </p>
 
-            <form th:action="@{/admin/reservations/{id}/confirm(id=${reservation.reservationId})}"
-                  method="post">
+            <div class="admin-reservation-action-buttons">
+              <form th:action="@{/admin/reservations/{id}/confirm(id=${reservation.reservationId})}"
+                    method="post">
+                <button type="submit"
+                        class="admin-reservation-button admin-reservation-button-primary">
+                  예약 확정
+                </button>
+              </form>
 
-              <button type="submit"
-                      class="admin-reservation-button admin-reservation-button-primary">
-                예약 확정
-              </button>
-
-            </form>
+              <form th:action="@{/admin/reservations/{id}/cancel(id=${reservation.reservationId})}"
+                    method="post"
+                    onsubmit="return confirm('이 예약을 취소하시겠습니까?');">
+                <button type="submit"
+                        class="admin-reservation-button admin-reservation-button-danger">
+                  예약 취소
+                </button>
+              </form>
+            </div>
 
           </div>
 
