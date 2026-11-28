@@ -1,0 +1,273 @@
+.admin-maintenance-page .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.admin-maintenance-page .header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.admin-maintenance-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-maintenance-page .item-count {
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+.admin-maintenance-page .create-link {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--admin-blue);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page .create-link:hover {
+  background: var(--admin-blue-dark);
+}
+
+.admin-maintenance-page .table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+}
+
+.admin-maintenance-page table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.admin-maintenance-page th,
+.admin-maintenance-page td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-maintenance-page th {
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page td {
+  font-size: 14px;
+}
+
+.admin-maintenance-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-maintenance-page tbody tr:hover {
+  background: #f9fafb;
+}
+
+.admin-maintenance-page .description {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+  color: #4b5563;
+}
+
+.admin-maintenance-page .badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page .badge-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-maintenance-page .badge-inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-maintenance-page .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-maintenance-page .action-link,
+.admin-maintenance-page .action-button {
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: white;
+  color: var(--admin-navy);
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-maintenance-page .action-link:hover,
+.admin-maintenance-page .action-button:hover {
+  background: #f9fafb;
+}
+
+.admin-maintenance-page .action-form {
+  margin: 0;
+}
+
+.admin-maintenance-page .empty {
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--admin-muted);
+}
+
+.admin-maintenance-page .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.admin-maintenance-page .page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: var(--admin-navy);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.admin-maintenance-page .page-link:hover {
+  background: #f9fafb;
+}
+
+.admin-maintenance-page .page-info {
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+.admin-maintenance-page .back-link {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page .back-link:hover {
+  text-decoration: underline;
+}
+
+.admin-maintenance-page .form-card {
+  max-width: 700px;
+  padding: clamp(18px, 4vw, 28px);
+  background: white;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+}
+
+.admin-maintenance-page .field {
+  margin-bottom: 22px;
+}
+
+.admin-maintenance-page .field:last-of-type {
+  margin-bottom: 0;
+}
+
+.admin-maintenance-page label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page input,
+.admin-maintenance-page textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: var(--admin-navy);
+  font: inherit;
+}
+
+.admin-maintenance-page textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.admin-maintenance-page input:focus,
+.admin-maintenance-page textarea:focus {
+  outline: 2px solid var(--admin-blue);
+  outline-offset: 1px;
+}
+
+.admin-maintenance-page .help {
+  margin-top: 7px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.admin-maintenance-page .field-error {
+  margin-top: 7px;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.admin-maintenance-page .buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.admin-maintenance-page .cancel-link,
+.admin-maintenance-page .submit-button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-maintenance-page .cancel-link {
+  border: 1px solid #d1d5db;
+  background: white;
+  color: var(--admin-navy);
+  text-decoration: none;
+}
+
+.admin-maintenance-page .submit-button {
+  border: none;
+  background: var(--admin-blue);
+  color: white;
+  cursor: pointer;
+}
+
+.admin-maintenance-page .submit-button:hover {
+  background: var(--admin-blue-dark);
+}
+
+@media (max-width: 850px) {
+  .admin-maintenance-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

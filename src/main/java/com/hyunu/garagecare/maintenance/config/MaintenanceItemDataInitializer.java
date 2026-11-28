@@ -24,40 +24,35 @@ public class MaintenanceItemDataInitializer implements CommandLineRunner {
         maintenanceItemRepository.save(
                 MaintenanceItem.create(
                         "엔진오일 교환",
-                        "엔진오일 및 오일필터 교환",
-                        100_000L
+                        "엔진오일 및 오일필터 교환"
                 )
         );
 
         maintenanceItemRepository.save(
                 MaintenanceItem.create(
                         "브레이크 점검",
-                        "브레이크 패드 및 디스크 상태 점검",
-                        50_000L
+                        "브레이크 패드 및 디스크 상태 점검"
                 )
         );
 
         maintenanceItemRepository.save(
                 MaintenanceItem.create(
                         "타이어 점검",
-                        "타이어 마모도 및 공기압 점검",
-                        30_000L
+                        "타이어 마모도 및 공기압 점검"
                 )
         );
 
         maintenanceItemRepository.save(
                 MaintenanceItem.create(
                         "배터리 점검",
-                        "배터리 전압 및 상태 점검",
-                        20_000L
+                        "배터리 전압 및 상태 점검"
                 )
         );
 
         maintenanceItemRepository.save(
                 MaintenanceItem.create(
                         "냉각수 점검",
-                        "냉각수 상태 및 누수 여부 점검",
-                        30_000L
+                        "냉각수 상태 및 누수 여부 점검"
                 )
         );
     }

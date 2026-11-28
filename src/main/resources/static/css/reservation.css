@@ -825,13 +825,6 @@
     font-weight: 700;
 }
 
-.reservation-detail-item-price {
-    color: #64748b;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.reservation-detail-price-note,
 .reservation-detail-description {
     margin: 20px 0 0;
     color: #64748b;
@@ -906,6 +899,209 @@
 }
 
 /* ========================================
+   RESERVATION DATE/TIME VALIDATION
+======================================== */
+
+/* 예약 날짜·시간 오류 메시지 */
+
+.reservation-field-error {
+    margin: 8px 0 0;
+
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+/* 예약 시간 입력 오류 */
+
+input[name="reservationTime"].is-invalid {
+    border-color: #d44848;
+    background: #fffafa;
+}
+
+input[name="reservationTime"].is-invalid:focus {
+    outline: none;
+    border-color: #d44848;
+    box-shadow: 0 0 0 3px rgba(212, 72, 72, 0.12);
+}
+
+/* ========================================
+   Reservation Request Note
+======================================== */
+
+.reservation-request-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* 제목 */
+
+.reservation-request-section > label {
+    display: block;
+
+    color: #142640;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.reservation-request-section > label span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* 안내 문구 */
+
+.reservation-request-section > p:not(.reservation-field-error) {
+    margin: 0 0 6px;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 요청사항 입력창 */
+
+.reservation-request-section textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 155px;
+
+    box-sizing: border-box;
+    padding: 16px 18px;
+
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #142640;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    resize: vertical;
+    transition: border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.reservation-request-section textarea::placeholder {
+    color: #94a3b8;
+}
+
+.reservation-request-section textarea:focus {
+    outline: none;
+    border-color: #1764c5;
+    box-shadow: 0 0 0 3px rgba(23, 100, 197, 0.12);
+}
+
+.reservation-request-section textarea.is-invalid {
+    border-color: #d44848;
+}
+
+.reservation-request-section .reservation-field-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 모바일 */
+
+@media (max-width: 700px) {
+    .reservation-request-section {
+        margin-top: 24px;
+    }
+
+    .reservation-request-section textarea {
+        min-height: 140px;
+        padding: 14px 15px;
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   Reservation Request Note Detail
+======================================== */
+
+.reservation-request-detail {
+    margin-top: 28px;
+    padding: 38px 42px;
+
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.reservation-request-detail-heading {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.reservation-request-detail-heading h2 {
+    margin: 0 0 8px;
+
+    color: #142640;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.reservation-request-detail-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reservation-request-detail-body {
+    padding-top: 24px;
+}
+
+.reservation-request-detail-text {
+    margin: 0;
+
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reservation-request-detail-empty {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+
+    .reservation-request-detail {
+        margin-top: 20px;
+        padding: 26px 22px;
+    }
+
+    .reservation-request-detail-heading h2 {
+        font-size: 19px;
+    }
+
+    .reservation-request-detail-text {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
    RESPONSIVE
 ======================================== */
 
@@ -954,4 +1150,5 @@
     .reservation-cancel-button {
         width: 100%;
     }
+
 }

@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.as;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -56,6 +57,8 @@ public class AdminMaintenanceItemControllerTest {
                                 .session(session)
                 )
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("aria-current=\"page\"")))
+                .andExpect(content().string(containsString("/css/admin-maintenance.css")))
                 .andExpect(
                         view().name("admin/maintenance/list")
                 )
@@ -85,6 +88,8 @@ public class AdminMaintenanceItemControllerTest {
                                 .session(session)
                 )
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("aria-current=\"page\"")))
+                .andExpect(content().string(containsString("/css/admin-maintenance.css")))
                 .andExpect(
                         view().name("admin/maintenance/form")
                 )
@@ -117,10 +122,6 @@ public class AdminMaintenanceItemControllerTest {
                         .param(
                                 "description",
                                 "브레이크 패드 상태 확인 및 교환"
-                        )
-                        .param(
-                                "estimatedPrice",
-                                "180000"
                         )
                 )
                 .andExpect(status().is3xxRedirection())
@@ -174,6 +175,8 @@ public class AdminMaintenanceItemControllerTest {
                             .session(session)
                 )
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("aria-current=\"page\"")))
+                .andExpect(content().string(containsString("/css/admin-maintenance.css")))
                 .andExpect(
                         view().name("admin/maintenance/form")
                 )
@@ -244,7 +247,7 @@ public class AdminMaintenanceItemControllerTest {
                 .isEqualTo("냉각수 교환");
 
         assertThat(updatedItem.getEstimatedPrice())
-                .isEqualTo(70000L);
+                .isEqualTo(50000L);
     }
 
     @Test

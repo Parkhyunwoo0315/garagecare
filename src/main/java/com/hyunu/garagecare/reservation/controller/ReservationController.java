@@ -55,6 +55,27 @@ public class ReservationController {
                     exception.getMessage()
             );
 
+        } catch (InvalidReservationDateTimeException e) {
+
+            bindingResult.rejectValue(
+                    "reservationTime",
+                    "invalidReservationDateTime",
+                    "이미 지난 날짜 또는 시간에는 예약할 수 없습니다. "
+                            + "현재 시각 이후로 다시 선택해 주세요."
+            );
+
+            model.addAttribute(
+                    "vehicles",
+                    reservationService.getMemberVehicles(memberId)
+            );
+
+            model.addAttribute(
+                    "maintenanceItems",
+                    reservationService.getActiveMaintenanceItems()
+            );
+
+            return "reservation/create-form";
+
         } catch (DataIntegrityViolationException exception) {
 
             if (!ReservationConstraintMatcher

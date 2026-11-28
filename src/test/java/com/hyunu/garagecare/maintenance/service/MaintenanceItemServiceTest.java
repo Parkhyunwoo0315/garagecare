@@ -32,8 +32,7 @@ public class MaintenanceItemServiceTest {
         AdminMaintenanceItemRequest request =
                 new AdminMaintenanceItemRequest(
                         "엔진 오일 필터 교환",
-                        "엔진 오일 상태 확인 및 필터 교환",
-                        60000L
+                        "엔진 오일 상태 확인 및 필터 교환"
                 );
 
         //when
@@ -54,7 +53,7 @@ public class MaintenanceItemServiceTest {
                 .isEqualTo("엔진 오일 상태 확인 및 필터 교환");
 
         assertThat(maintenanceItem.getEstimatedPrice())
-                .isEqualTo(60000L);
+                .isNull();
 
         assertThat(maintenanceItem.isActive())
                 .isTrue();
@@ -147,8 +146,6 @@ public class MaintenanceItemServiceTest {
                 .isEqualTo("점화 플러그 교체");
         assertThat(response.getDescription())
                 .isEqualTo("점화 플러그 상태 확인");
-        assertThat(response.getEstimatedPrice())
-                .isEqualTo(120000L);
     }
 
     @Test
@@ -168,8 +165,7 @@ public class MaintenanceItemServiceTest {
         AdminMaintenanceItemRequest request =
                 new AdminMaintenanceItemRequest(
                         "엔진오일 교체",
-                        "엔진오일 및 필터 교환",
-                        90000L
+                        "엔진오일 및 필터 교환"
                 );
 
         //when
@@ -189,7 +185,7 @@ public class MaintenanceItemServiceTest {
         assertThat(updatedItem.getDescription())
                 .isEqualTo("엔진오일 및 필터 교환");
         assertThat(updatedItem.getEstimatedPrice())
-                .isEqualTo(90000L);
+                .isEqualTo(70000L);
     }
 
     @Test

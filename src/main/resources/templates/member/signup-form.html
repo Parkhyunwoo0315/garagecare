@@ -116,6 +116,7 @@
 
             </div>
 
+
             <!-- 이메일 -->
             <div class="auth-field">
 
@@ -135,6 +136,7 @@
 
                 </label>
 
+                <!-- 이메일 오류 메시지 -->
                 <p class="auth-field-error"
                    th:if="${#fields.hasErrors('email')}"
                    th:errors="*{email}"

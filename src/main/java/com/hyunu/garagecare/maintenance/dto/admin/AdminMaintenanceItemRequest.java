@@ -1,7 +1,6 @@
 package com.hyunu.garagecare.maintenance.dto.admin;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,21 +22,14 @@ public class AdminMaintenanceItemRequest {
     )
     private String description;
 
-    @PositiveOrZero(
-            message = "예상 가격은 0원 이상이여야 합니다."
-    )
-    private Long estimatedPrice;
-
     public AdminMaintenanceItemRequest() {
     }
 
     public AdminMaintenanceItemRequest(
             String name,
-            String description,
-            Long estimatedPrice
+            String description
     ) {
         this.Name = name;
         this.description = description;
-        this.estimatedPrice = estimatedPrice;
     }
 }

@@ -71,4 +71,15 @@ public class AdminReservationController {
 
         return "redirect:/admin/reservations/" + reservationId;
     }
+
+    @PostMapping("/{reservationId}/cancel")
+    public String cancelReservation(
+            @PathVariable Long reservationId
+    ) {
+
+        reservationService.cancelAdminReservation(reservationId);
+
+        return "redirect:/admin/reservations/" + reservationId;
+    }
+
 }
