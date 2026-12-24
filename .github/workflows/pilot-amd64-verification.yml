@@ -8,12 +8,13 @@ on:
       - .github/workflows/pilot-amd64-verification.yml
 
 permissions:
+  contents: read
   packages: read
 
 jobs:
   verify-image:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     env:
       IMAGE_REF: ghcr.io/parkhyunwoo0315/garagecare@sha256:c9dd003a207fa79465b17555c348f31760b873f8d8722647a9c720e86ddc52da
@@ -47,3 +48,97 @@ jobs:
 
           test "$platform" = "linux/amd64"
           test "$revision" = "$EXPECTED_REVISION"
+
+      - name: Check out schema and migrations from the candidate commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_REVISION }}
+          persist-credentials: false
+
+      - name: Prepare V3 and seed a customer reservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
+          docker network create pilot-lab
+          docker run -d --name pilot-db --network pilot-lab \
+            -e POSTGRES_USER=lab_user -e POSTGRES_DB=garagecare_verify \
+            -e POSTGRES_PASSWORD=ci_only_db postgres:17.11
+          for attempt in {1..90}; do
+            if docker exec pilot-db pg_isready -q -h 127.0.0.1 -U lab_user -d garagecare_verify; then break; fi
+            sleep 2
+          done
+          sql() {
+            docker exec -i pilot-db psql -X -v ON_ERROR_STOP=1 -U lab_user -d garagecare_verify "$@"
+          }
+          sql --single-transaction < garagecare-schema.sql
+          flyway() {
+            docker run --rm --network pilot-lab \
+              -v "$PWD/src/main/resources/db/migration:/flyway/sql:ro" redgate/flyway:13.15.0 \
+              -url=jdbc:postgresql://pilot-db:5432/garagecare_verify \
+              -user=lab_user -password=ci_only_db -schemas=public "$@"
+          }
+          flyway -baselineVersion=1 baseline
+          flyway -target=3 migrate
+          flyway validate
+          sql --single-transaction <<'SQL'
+          CREATE EXTENSION pgcrypto;
+          INSERT INTO members (id,active,email,name,password,role)
+          VALUES (1,true,'pilot@example.invalid','실습회원',crypt('ci-only-login',gen_salt('bf')),'MEMBER');
+          INSERT INTO vehicles (id,member_id,model,vehicle_number) VALUES (1,1,'테스트차량','CI-087');
+          INSERT INTO maintenance_items (id,active,name,estimated_price) VALUES (1,true,'브레이크 점검',30000);
+          INSERT INTO reservations (id,member_id,vehicle_id,reservation_date,reservation_time,status,request_note)
+          VALUES (2,1,1,DATE '2027-01-27',TIME '23:46','PENDING','amd64 예약 조회 검증');
+          INSERT INTO reservation_items (reservation_id,maintenance_item_id) VALUES (2,1);
+          SQL
+          cat > "$RUNNER_TEMP/history.sql" <<'SQL'
+          SELECT installed_rank,version,type,script,checksum,success
+          FROM public.flyway_schema_history ORDER BY installed_rank;
+          SQL
+          sql -At -F '|' < "$RUNNER_TEMP/history.sql" > "$RUNNER_TEMP/history-before.txt"
+          test "$(sql -Atc "SELECT string_agg(version, ',' ORDER BY installed_rank) FROM public.flyway_schema_history WHERE success")" = '1,2,3'
+          cat "$RUNNER_TEMP/history-before.txt"
+
+      - name: Start pinned app and check health
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pilot-app --network pilot-lab -p 127.0.0.1:18089:8080 \
+            -e SPRING_PROFILES_ACTIVE=prod \
+            -e DB_URL=jdbc:postgresql://pilot-db:5432/garagecare_verify \
+            -e DB_USERNAME=lab_user -e DB_PASSWORD=ci_only_db \
+            -e SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver \
+            -e SPRING_JPA_HIBERNATE_DDL_AUTO=validate -e SPRING_FLYWAY_ENABLED=false \
+            "$IMAGE_REF"
+          for attempt in {1..60}; do
+            code=$(curl -s --max-time 3 -o "$RUNNER_TEMP/health.json" -w '%{http_code}' http://127.0.0.1:18089/actuator/health) || code=000
+            if [[ "$code" = 200 ]] && jq -e '.status == "UP"' "$RUNNER_TEMP/health.json" >/dev/null; then
+              echo "HTTP 200 / UP"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 100 pilot-app
+          exit 1
+
+      - name: Verify signed-in reservation detail and Flyway history
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:18089
+          cookies="$RUNNER_TEMP/session.cookies"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -c "$cookies" \
+            --data-urlencode 'email=pilot@example.invalid' \
+            --data-urlencode 'password=ci-only-login' "$base/members/login")
+          [[ "$code" = 302 || "$code" = 303 ]]
+          html="$RUNNER_TEMP/detail.html"
+          code=$(curl -sS -o "$html" -w '%{http_code}' -b "$cookies" "$base/reservations/2")
+          test "$code" = 200
+          for value in 'CI-087' '2027.01.27' '23:46' '예약 대기' 'amd64 예약 조회 검증'; do
+            grep -Fq "$value" "$html" || { echo "상세 화면에서 찾지 못한 값: $value"; exit 1; }
+          done
+          echo "예약 #2 상세 HTTP 200 / 차량·일시·상태·요청사항 일치"
+          docker exec -i pilot-db psql -X -v ON_ERROR_STOP=1 -U lab_user -d garagecare_verify -At -F '|' \
+            < "$RUNNER_TEMP/history.sql" > "$RUNNER_TEMP/history-after.txt"
+          diff -u "$RUNNER_TEMP/history-before.txt" "$RUNNER_TEMP/history-after.txt"
+          echo "Flyway V1~V3 이력 일치"
