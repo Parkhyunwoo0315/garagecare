@@ -1,5 +1,11 @@
 # 파일럿 배포 대상 이미지 및 운영 롤백 이미지 확인
 
+> Version: 1.0.1  
+> Status: Draft  
+> Last Updated: 2026-12-25
+
+---
+
 **배포 판단: 보류.** #87에서 검증한 두 이미지는 Mac에서 같은 ID로 확인됐고 플랫폼은 모두 `linux/arm64`였다. 서울 EC2에서 실행 중인 이미지는 `linux/amd64`다. 서울용 후보 산출물, 운영 이미지의 외부 복구 경로, 이 두 산출물을 사용한 롤백 결과가 확인되면 배포 여부를 다시 판단한다.
 
 점검 대상은 서울(`ap-northeast-2`) EC2 호스트 `ip-172-31-17-27.ap-northeast-2.compute.internal`의 `garagecare-app`과 [#87 로컬 리허설](./app-deployment-rollback-rehearsal.md)의 두 이미지다. Mac 기록 디렉터리의 생성 시각은 2026-12-24 23:42:37이며, EC2 측은 제공된 SSH 조회 로그를 기준으로 한다. 운영 컨테이너 상태는 조회 시점에 `Up 3 months (healthy)`였다.
