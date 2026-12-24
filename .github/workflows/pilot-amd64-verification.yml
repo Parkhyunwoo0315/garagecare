@@ -1,0 +1,49 @@
+name: Pilot amd64 image verification
+
+on:
+  push:
+    branches:
+      - ops/pilot-amd64-release-image
+    paths:
+      - .github/workflows/pilot-amd64-verification.yml
+
+permissions:
+  packages: read
+
+jobs:
+  verify-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    env:
+      IMAGE_REF: ghcr.io/parkhyunwoo0315/garagecare@sha256:c9dd003a207fa79465b17555c348f31760b873f8d8722647a9c720e86ddc52da
+      EXPECTED_REVISION: bd42cbebf236be8918b6e2a48623907ab38dbbc0
+
+    steps:
+      - name: Verify native x86_64 host
+        run: |
+          uname -sm
+          test "$(uname -m)" = "x86_64"
+
+      - name: Sign in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" |
+            docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Pull the pinned image and verify its identity
+        run: |
+          docker pull --platform linux/amd64 "$IMAGE_REF"
+
+          platform=$(docker image inspect \
+            --format '{{.Os}}/{{.Architecture}}' "$IMAGE_REF")
+          revision=$(docker image inspect \
+            --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' \
+            "$IMAGE_REF")
+
+          printf 'image=%s\nplatform=%s\nrevision=%s\n' \
+            "$IMAGE_REF" "$platform" "$revision"
+
+          test "$platform" = "linux/amd64"
+          test "$revision" = "$EXPECTED_REVISION"
