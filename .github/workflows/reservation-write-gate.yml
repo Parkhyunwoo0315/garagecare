@@ -1,0 +1,19 @@
+name: Reservation write gate verification
+on:
+  push:
+    branches: [feat/reservation-write-gate]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  direct-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the branch image
+        run: docker build -t gc-gate:check .
+      - name: Check direct HTTP, drain, backup and restart
+        run: bash scripts/verify-reservation-write-gate.sh

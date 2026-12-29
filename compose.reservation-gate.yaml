@@ -1,0 +1,11 @@
+services:
+  app:
+    environment:
+      GARAGECARE_RESERVATION_GATE_DIRECTORY: /run/garagecare-reservation-gate
+    volumes:
+      - type: bind
+        source: ${GATE_HOST_DIR:?set the absolute path to the initialized gate directory}
+        target: /run/garagecare-reservation-gate
+        read_only: true
+        bind:
+          create_host_path: false
