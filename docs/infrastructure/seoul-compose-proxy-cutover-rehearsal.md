@@ -1,5 +1,11 @@
 # 서울 운영 Compose의 8080 프록시 전환 및 원복 리허설
 
+> Version: 1.0.1  
+> Status: Draft  
+> Last Updated: 2027-01-01
+
+---
+
 **정상 전환과 프록시 기동 실패 후 원복 모두 PASS다.** 격리 환경에서 서울 앱이 직접 게시한 호스트 8080을 Nginx에 넘겼을 때, 접수 중지부터 첫 신규 예약 상세 확인까지 16.784초가 걸렸다. Nginx 기동에 실패해 앱이 다시 8080을 게시한 경우에는 27.041초가 걸렸다. 두 실행 모두 허용 시간 300초 이내였고, 접수 중지 전에 수락한 예약과 정비 항목 연결의 유실은 0건이었다. [GitHub Actions 실행 기록](https://github.com/Parkhyunwoo0315/garagecare-rollback-archive/actions/runs/52783125441)
 
 ## 실행 결과

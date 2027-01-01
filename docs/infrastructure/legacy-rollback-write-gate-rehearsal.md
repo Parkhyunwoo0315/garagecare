@@ -1,5 +1,11 @@
 # 기존 서울 이미지 롤백 시 예약 쓰기 차단 및 보존 검증
 
+> Version: 1.0.1  
+> Status: Draft  
+> Last Updated: 2027-01-01
+
+---
+
 **판정은 PASS다.** 파일럿에서 앱을 기존 서울 이미지로 교체하는 동안, 접수 중지 전에 수락한 예약 2건과 정비 항목 연결이 모두 보존됐다. 차단 중 시도한 신규 예약은 저장 0건이었고, 접수 중지부터 재개 후 첫 신규 예약 상세 조회까지 **16.622초**가 걸렸다. 허용 기준은 예약 유실 0건, 소요 시간 5분 이내다. [GitHub Actions 실행 요약](https://github.com/Parkhyunwoo0315/garagecare-rollback-archive/actions/runs/52748251722#summary-163258369488)
 
 ## 검증 환경과 대상
